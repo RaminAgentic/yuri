@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GenPlan — Sketch C: Split-View Live Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body { background:#f5f5f0; font-family:'Kalam',cursive; color:#444; padding:24px; }
+  h1.title { font-family:'Caveat',cursive; font-size:34px; color:#333; margin-bottom:4px; }
+  .sub { font-family:'Caveat',cursive; color:#888; font-size:20px; margin-bottom:18px; }
+  .note { font-family:'Caveat',cursive; color:#777; font-size:17px; }
+  .annot { font-family:'Caveat',cursive; color:#c0392b; font-size:18px; }
+  .frame { border:2px dashed #999; background:#fafaf8; border-radius:10px; max-width:1080px; margin:0 auto; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; padding:11px 18px; border-bottom:2px dashed #bbb; }
+  .logo { font-family:'Caveat',cursive; font-size:24px; color:#555; }
+  .save { font-family:'Caveat',cursive; color:#27867a; font-size:16px; }
+  .split { display:flex; min-height:540px; }
+  .left { width:330px; border-right:3px dashed #999; padding:16px; background:#f3f3ee; }
+  .right { flex:1; padding:16px; }
+  .panel-h { font-family:'Caveat',cursive; font-size:22px; color:#666; margin:10px 0 7px; border-bottom:2px dashed #ccc; padding-bottom:3px; }
+  .ctrl { border:2px dashed #bbb; border-radius:6px; padding:8px 10px; margin-bottom:8px; background:#fff; font-size:14px; color:#666; display:flex; justify-content:space-between; align-items:center; }
+  .slider { height:8px; background:#ddd; border-radius:5px; position:relative; margin:8px 4px; }
+  .slider > b { position:absolute; left:55%; top:-5px; width:16px; height:16px; background:#fff; border:2px solid #777; border-radius:50%; }
+  .toggle { display:flex; align-items:center; gap:6px; font-size:13px; color:#666; margin-bottom:5px; }
+  .box { width:15px; height:15px; border:2px dashed #888; border-radius:3px; }
+  .box.on { background:#888; border-style:solid; }
+  .exportbtn { border:2px dashed #777; border-radius:6px; padding:9px; text-align:center; color:#555; margin-top:8px; }
+  .tabs { display:flex; gap:5px; flex-wrap:wrap; border-bottom:2px dashed #ccc; padding-bottom:8px; margin-bottom:12px; }
+  .tab { border:2px solid #ddd; border-radius:14px; padding:3px 10px; font-size:12px; color:#777; }
+  .tab.on { border:2px solid #555; background:#eee; color:#333; font-weight:700; }
+  .preview-h { font-family:'Caveat',cursive; font-size:26px; color:#444; }
+  .stats { display:flex; gap:8px; margin:8px 0; }
+  .stat { flex:1; border:2px dashed #bbb; border-radius:6px; padding:8px; text-align:center; background:#fff; font-size:12px; color:#888; }
+  .table { border:2px dashed #ccc; border-radius:6px; background:#fff; padding:8px; }
+  .table .tr { display:flex; gap:6px; border-bottom:1px dashed #ddd; padding:5px 0; font-size:12px; color:#777; }
+  .table .tr:last-child { border-bottom:none; }
+  .table .tr span { flex:1; }
+  .live { font-family:'Caveat',cursive; color:#c0392b; font-size:17px; }
+</style>
+</head>
+<body>
+  <h1 class="title">Sketch C — "Split-View Live Preview"</h1>
+  <p class="sub">Controls on the left, the living plan on the right · change a parameter or budget line → preview updates instantly beside it</p>
+
+  <div class="frame">
+    <div class="topbar">
+      <span class="logo">⚓ GenPlan · Acme ERP Rollout</span>
+      <div style="display:flex; gap:12px; align-items:center;">
+        <span class="save">✓ auto-saved</span>
+        <span class="note">↺ reset section &nbsp;|&nbsp; ◐ ramin</span>
+      </div>
+    </div>
+
+    <div class="split">
+      <!-- LEFT: CONTROLS -->
+      <div class="left">
+        <div class="panel-h">Scope Inputs</div>
+        <div class="ctrl">ERP <b>SAP S/4HANA ▾</b></div>
+        <div class="ctrl">Industry <b>Manufacturing ▾</b></div>
+        <div class="ctrl">Type <b>Migration ▾</b></div>
+        <div class="ctrl" style="display:block;">Team / scope size
+          <div class="slider"><b></b></div>
+        </div>
+        <span class="annot">↑ tweak → right side regenerates</span>
+
+        <div class="panel-h">Export — pick sections</div>
+        <div class="toggle"><span class="box on"></span> Phases & Roadmap</div>
+        <div class="toggle"><span class="box on"></span> Budget</div>
+        <div class="toggle"><span class="box"></span> Risk Register</div>
+        <div class="toggle"><span class="box on"></span> RACI Matrix</div>
+        <div class="toggle"><span class="box"></span> Fit-Gap</div>
+        <div class="toggle"><span class="box"></span> Testing Strategy</div>
+        <div class="toggle"><span class="box"></span> Change Mgmt</div>
+        <div class="exportbtn">⬇ Export PDF / DOCX</div>
+        <span class="note">↑ selective export → targeted proposal</span>
+      </div>
+
+      <!-- RIGHT: LIVE PREVIEW -->
+      <div class="right">
+        <div class="tabs">
+          <span class="tab on">Phases</span><span class="tab">Budget</span><span class="tab">Risks</span>
+          <span class="tab">RACI</span><span class="tab">Fit-Gap</span><span class="tab">Testing</span><span class="tab">Change</span>
+        </div>
+        <span class="live">● live preview — reflects left-panel inputs</span>
+
+        <div style="margin-top:10px;">
+          <span class="preview-h">Budget</span> <span class="note">(inline-editable, auto-totals)</span>
+          <div class="stats">
+            <div class="stat">Licenses<br><b>$420k</b></div>
+            <div class="stat">Services<br><b>$680k</b></div>
+            <div class="stat">Training<br><b>$95k</b></div>
+            <div class="stat" style="border-style:solid; border-color:#555; color:#333;">TOTAL<br><b>$1.19M</b></div>
+          </div>
+          <span class="annot">↑ edit a line → total recalculates instantly</span>
+
+          <div class="table" style="margin-top:10px;">
+            <div class="tr"><span><b>Line item</b></span><span><b>Phase</b></span><span><b>Cost</b></span></div>
+            <div class="tr"><span>SAP licenses</span><span>Prepare</span><span>$420k</span></div>
+            <div class="tr"><span>SI implementation</span><span>Realize</span><span>$680k</span></div>
+            <div class="tr"><span>End-user training</span><span>Deploy</span><span>$95k</span></div>
+            <div class="tr"><span class="note">+ add line item…</span><span></span><span></span></div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <span class="note">why split-view? consultants iterate —<br></span>
+            <span class="annot">customize ↔ see impact ↔ export.<br>No mode-switching, no guessing.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

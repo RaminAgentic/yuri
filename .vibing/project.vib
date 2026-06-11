@@ -4,73 +4,707 @@
   "concept": "Browser-based AI tool that generates complete ERP implementation project plans in under 3 minutes. Users select ERP platform, industry, project type, and scope to get a full project roadmap with phases, budget, risk register, RACI matrix, fit-gap analysis, testing strategy, and change management plan.",
   "path": "/Users/raminhedayatpour/Documents/VibeProjects/ramin-hedayatpour-BFP27fWc/genplan-esa6",
   "projectPath": "/Users/raminhedayatpour/Documents/VibeProjects/ramin-hedayatpour-BFP27fWc/genplan-esa6",
-  "status": "concept",
-  "deploymentPort": 5000,
-  "stagePort": 5001,
-  "targetUsers": [],
-  "businessGoals": [],
-  "projectType": "prototype",
-  "currentWizardStep": 0,
-  "useCaseNodes": [],
-  "requirementNodes": [],
-  "architectureNodes": [],
+  "status": "planning",
+  "createdAt": "2026-06-11T09:35:17.293Z",
+  "updatedAt": "2026-06-11T10:09:27.084Z",
+  "version": "1.0.0",
+  "useCaseNodes": [
+    {
+      "id": "uc-001",
+      "title": "Generate Complete ERP Implementation Plan",
+      "description": "An ERP consultant or IT project manager selects the ERP platform (e.g., SAP, Oracle, Microsoft Dynamics), industry vertical, project type (greenfield, migration, upgrade), and scope parameters to trigger AI-powered plan generation. Within 3 minutes, the system produces a full project roadmap including phases, milestones, timeline, and resource estimates. This is the core workflow of GenPlan and the primary value-delivery mechanism for all target users.",
+      "priority": "high",
+      "actorType": "user",
+      "acceptanceCriteria": [
+        "User can select from at least 5 major ERP platforms (SAP, Oracle, Microsoft Dynamics, NetSuite, Workday)",
+        "User can specify industry vertical, project type, and team/scope size before generation",
+        "Plan is generated and fully displayed within 3 minutes of submission",
+        "Generated plan includes all 7 required deliverables: phases, budget, risk register, RACI matrix, fit-gap analysis, testing strategy, and change management plan",
+        "Each project phase includes estimated duration, key deliverables, and responsible roles"
+      ]
+    },
+    {
+      "id": "uc-002",
+      "title": "Export Plan for Client Proposal",
+      "description": "After generating an ERP implementation plan, an ERP consultant or system integrator needs to present it to a prospective client in a polished, professional format. The user exports the plan as a PDF or editable document (Word/PowerPoint) that can be branded and sent directly as part of a client proposal package. This use case directly addresses the business goal of enabling faster client proposal generation and helping consultants scale their planning capacity.",
+      "priority": "high",
+      "actorType": "user",
+      "acceptanceCriteria": [
+        "User can export the full plan or select individual sections (e.g., only budget + RACI) for export",
+        "Export formats include at minimum PDF and a structured document format (DOCX or XLSX)",
+        "Exported document preserves all structured content including tables, phases, and risk register",
+        "Export completes within 30 seconds of the user initiating the action",
+        "Exported file is clearly labelled with the project scope parameters used during generation"
+      ]
+    },
+    {
+      "id": "uc-003",
+      "title": "Customize and Refine Generated Plan",
+      "description": "Once the AI generates an initial project plan, a business analyst or project manager needs to tailor it to their client's specific constraints and organizational context. The user can edit phase names, adjust timeline estimates, modify budget line items, reassign RACI roles, and add custom risk entries inline within the browser interface. This ensures GenPlan serves as a living planning tool rather than a static output, standardizing methodology while allowing for necessary customization.",
+      "priority": "high",
+      "actorType": "user",
+      "acceptanceCriteria": [
+        "User can inline-edit any text field within the generated plan (phase names, descriptions, durations)",
+        "Budget line items can be adjusted with automatic recalculation of totals",
+        "RACI matrix roles can be renamed and reassigned without regenerating the entire plan",
+        "Risk register entries can be added, removed, or modified with updated likelihood/impact scores",
+        "All customizations are auto-saved and persist across browser sessions",
+        "User can reset any section back to the AI-generated default with a single action"
+      ]
+    },
+    {
+      "id": "uc-001",
+      "title": "Generate Complete ERP Implementation Plan",
+      "description": "An ERP consultant or IT project manager selects the ERP platform (e.g., SAP, Oracle, Microsoft Dynamics), industry vertical, project type (greenfield, migration, upgrade), and scope parameters to trigger AI-powered plan generation. Within 3 minutes, the system produces a full project roadmap including phases, milestones, timeline, and resource estimates. This is the core workflow of GenPlan and the primary value-delivery mechanism for all target users.",
+      "priority": "high",
+      "actorType": "user",
+      "acceptanceCriteria": [
+        "User can select from at least 5 major ERP platforms (SAP, Oracle, Microsoft Dynamics, NetSuite, Workday)",
+        "User can specify industry vertical, project type, and team/scope size before generation",
+        "Plan is generated and fully displayed within 3 minutes of submission",
+        "Generated plan includes all 7 required deliverables: phases, budget, risk register, RACI matrix, fit-gap analysis, testing strategy, and change management plan",
+        "Each project phase includes estimated duration, key deliverables, and responsible roles"
+      ]
+    },
+    {
+      "id": "uc-002",
+      "title": "Export Plan for Client Proposal",
+      "description": "After generating an ERP implementation plan, an ERP consultant or system integrator needs to present it to a prospective client in a polished, professional format. The user exports the plan as a PDF or editable document (Word/PowerPoint) that can be branded and sent directly as part of a client proposal package. This use case directly addresses the business goal of enabling faster client proposal generation and helping consultants scale their planning capacity.",
+      "priority": "high",
+      "actorType": "user",
+      "acceptanceCriteria": [
+        "User can export the full plan or select individual sections (e.g., only budget + RACI) for export",
+        "Export formats include at minimum PDF and a structured document format (DOCX or XLSX)",
+        "Exported document preserves all structured content including tables, phases, and risk register",
+        "Export completes within 30 seconds of the user initiating the action",
+        "Exported file is clearly labelled with the project scope parameters used during generation"
+      ]
+    },
+    {
+      "id": "uc-003",
+      "title": "Customize and Refine Generated Plan",
+      "description": "Once the AI generates an initial project plan, a business analyst or project manager needs to tailor it to their client's specific constraints and organizational context. The user can edit phase names, adjust timeline estimates, modify budget line items, reassign RACI roles, and add custom risk entries inline within the browser interface. This ensures GenPlan serves as a living planning tool rather than a static output, standardizing methodology while allowing for necessary customization.",
+      "priority": "high",
+      "actorType": "user",
+      "acceptanceCriteria": [
+        "User can inline-edit any text field within the generated plan (phase names, descriptions, durations)",
+        "Budget line items can be adjusted with automatic recalculation of totals",
+        "RACI matrix roles can be renamed and reassigned without regenerating the entire plan",
+        "Risk register entries can be added, removed, or modified with updated likelihood/impact scores",
+        "All customizations are auto-saved and persist across browser sessions",
+        "User can reset any section back to the AI-generated default with a single action"
+      ]
+    }
+  ],
+  "requirementNodes": [
+    {
+      "id": "req-001",
+      "title": "ERP Platform & Project Scope Selection",
+      "description": "The system must provide a structured intake form where users select ERP platform (SAP, Oracle, Microsoft Dynamics 365, NetSuite, Workday, and at least one additional platform), industry vertical (minimum 10 verticals including Manufacturing, Finance, Healthcare, Retail, and Professional Services), project type (Greenfield, Migration, Upgrade, Rollout), and team/scope size before generation begins. All selections must be validated as required fields, and the chosen parameters must directly drive the AI's content generation logic. The UI must clearly communicate available options and guide the user through selection in a logical, step-by-step flow.",
+      "priority": "high",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-001"
+      ]
+    },
+    {
+      "id": "req-002",
+      "title": "AI-Powered Contextual Plan Generation Engine",
+      "description": "The system must integrate with an AI model via API (e.g., Anthropic Claude) to dynamically generate ERP implementation plans that are contextually tailored to the user's selected platform, industry, and project type — not generic templates. The generation pipeline must handle prompt construction, API requests, response parsing, and structured data extraction to populate all plan deliverable sections. The system must handle AI API errors, timeouts, and partial responses gracefully, with automatic retry logic and user-facing error messaging when generation fails.",
+      "priority": "high",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-001"
+      ]
+    },
+    {
+      "id": "req-003",
+      "title": "Complete 7-Deliverable Plan Output",
+      "description": "Every generated plan must include all seven required deliverables: (1) phased project roadmap with milestones and timeline, (2) budget breakdown with categorized line items, (3) risk register with scored entries, (4) RACI matrix for key project roles, (5) fit-gap analysis organized by functional module, (6) testing strategy covering unit, integration, and UAT phases, and (7) a change management plan. Each project phase must include estimated duration, key deliverables, and responsible roles. No deliverable may be omitted or left empty regardless of the scope inputs provided.",
+      "priority": "high",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-001"
+      ]
+    },
+    {
+      "id": "req-004",
+      "title": "Plan Export to PDF and DOCX",
+      "description": "Users must be able to export a generated plan in at minimum two formats: PDF for client-ready presentation, and DOCX or XLSX for editable proposal packages. The exported document must preserve all structured content — including tables, phase timelines, risk register, RACI matrix, and fit-gap analysis — with professional, readable formatting. The exported file must be clearly labelled with the ERP platform, industry vertical, project type, and export date to support client proposal workflows.",
+      "priority": "high",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-002"
+      ]
+    },
+    {
+      "id": "req-005",
+      "title": "Selective Section Export",
+      "description": "Users must be able to select which plan sections to include in an export before initiating the download, rather than always exporting the full plan. The section selection UI must allow toggling individual deliverables (e.g., export only Budget + RACI Matrix, or only Risk Register + Change Management Plan) with at least checkbox-style controls. This supports the consultant workflow of assembling targeted proposal packages for specific client conversations without manual post-export editing.",
+      "priority": "medium",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-002"
+      ]
+    },
+    {
+      "id": "req-006",
+      "title": "Inline Plan Editing & Customization",
+      "description": "All text and numeric fields within the generated plan must be directly editable inline within the browser interface, including phase names, descriptions, timeline estimates, task lists, milestone labels, and narrative content blocks. Edits must be reflected immediately in the displayed plan without requiring a page reload or full plan regeneration. The editing experience must be WYSIWYG-style, so the user sees changes in context and can judge their impact on the overall document immediately.",
+      "priority": "high",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-003"
+      ]
+    },
+    {
+      "id": "req-007",
+      "title": "Budget Line Item Management with Auto-Recalculation",
+      "description": "Users must be able to add, edit, and delete individual budget line items within the generated budget section. When any line item value is modified, added, or removed, section subtotals and the overall project budget total must automatically recalculate and update in real time without requiring manual user action. The budget must be organized by phase or cost category (e.g., Software Licenses, Implementation Services, Infrastructure, Training, Change Management) matching the generated plan structure.",
+      "priority": "medium",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-003"
+      ]
+    },
+    {
+      "id": "req-008",
+      "title": "RACI Matrix Role Management",
+      "description": "The RACI matrix must support renaming existing roles, adding new custom roles, and reassigning responsibility designations (Responsible, Accountable, Consulted, Informed) per activity row without triggering a full plan regeneration. When a role is renamed, the change must propagate consistently across all activity rows where that role appears. The modified matrix must remain fully exportable and must correctly reflect all user edits in exported documents.",
+      "priority": "medium",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-003"
+      ]
+    },
+    {
+      "id": "req-009",
+      "title": "Auto-Save and Cross-Session Persistence",
+      "description": "All user customizations to a generated plan must be auto-saved server-side continuously or at a maximum interval of 30 seconds without requiring explicit user action such as a Save button. Saved state must persist across browser sessions and devices, meaning a user who closes the browser and returns later finds all edits intact. Plan state must be stored in the user's authenticated account — not solely in browser local storage — to support multi-device access and protect against data loss.",
+      "priority": "high",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-003",
+        "uc-006"
+      ]
+    },
+    {
+      "id": "req-010",
+      "title": "Reset Section to AI-Generated Default",
+      "description": "Users must be able to reset any individual plan section back to the original AI-generated content with a single action, preceded by a confirmation prompt to prevent accidental data loss. The reset must apply per section (e.g., reset only the Risk Register) without affecting customizations made to other sections of the plan. The system must retain the original AI-generated content for each section for the full lifetime of the plan, even after extensive user edits.",
+      "priority": "low",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-003"
+      ]
+    },
+    {
+      "id": "req-011",
+      "title": "Module-Based Fit-Gap Analysis with Filtering",
+      "description": "The fit-gap analysis must be organized by functional module relevant to the selected ERP platform and industry (e.g., Finance, Procurement, Human Resources, Supply Chain, Manufacturing). Each requirement row must display a fit status (Fit / Partial Fit / Gap) and, for Gap and Partial Fit items, a recommended resolution type (Standard Configuration, Custom Development, or Third-Party Add-on). Users must be able to filter the table by module, fit status, and resolution type, and must be able to add custom requirement rows not covered by the AI-generated analysis.",
+      "priority": "medium",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-004"
+      ]
+    },
+    {
+      "id": "req-012",
+      "title": "Fit-Gap Summary Statistics Display",
+      "description": "The fit-gap analysis section must display aggregate summary statistics — showing the count and percentage of requirements in each status category (Fit, Partial Fit, Gap) — prominently at the top of the section. These statistics must recalculate in real time whenever the user modifies status fields or adds/removes requirement rows. This gives consultants an at-a-glance scoping signal for implementation complexity that can be quickly communicated to clients in discovery workshops.",
+      "priority": "medium",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-004"
+      ]
+    },
+    {
+      "id": "req-013",
+      "title": "Risk Register with Scoring and Owner Assignment",
+      "description": "The AI-generated risk register must contain at least 15 pre-populated risks relevant to the selected ERP platform, industry, and project type, spanning technical, organizational, data migration, and vendor risk categories. Each risk entry must include: description, category, likelihood score (1–5), impact score (1–5), auto-calculated risk score (likelihood × impact), mitigation strategy, and an assignable owner field. Users must be able to update scores — triggering automatic risk score recalculation — add new risks, delete risks, and sort or filter the register by category, score, or status.",
+      "priority": "medium",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-005"
+      ]
+    },
+    {
+      "id": "req-014",
+      "title": "Risk Heat Map Visualization",
+      "description": "The system must generate a visual risk heat map from the scored risk register, plotting each risk on a 5×5 likelihood vs. impact grid with color-coded severity zones (green for low, amber for medium, red for high risk). The heat map must update dynamically whenever risk scores are modified in the register. The visualization must be included in PDF and DOCX exports and must remain interpretable in greyscale printing to support formal client report delivery.",
+      "priority": "medium",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-005"
+      ]
+    },
+    {
+      "id": "req-015",
+      "title": "Project Dashboard for Plan Management",
+      "description": "Users must have access to a project dashboard that lists all their saved plans with key metadata: project name, ERP platform, industry vertical, project type, creation date, and last modified date. From the dashboard, users must be able to open, rename, duplicate, or delete any saved plan. Duplicating a plan must create a fully independent copy that can be customized for a new engagement without affecting the source plan, enabling consultants to build a reusable library of planning templates.",
+      "priority": "medium",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-006"
+      ]
+    },
+    {
+      "id": "req-016",
+      "title": "Plan Generation Performance Under 3 Minutes",
+      "description": "The complete 7-deliverable ERP implementation plan must be fully generated and displayed to the user within 3 minutes of form submission under normal load conditions, for all supported ERP platform, industry, and project type combinations. The system must display a real-time progress indicator during generation — ideally showing which deliverable is currently being generated — to maintain user confidence and reduce perceived wait time. The system must handle AI API latency gracefully and not present a blank or broken UI state while awaiting results.",
+      "priority": "high",
+      "category": "performance",
+      "sourceUseCases": [
+        "uc-001"
+      ]
+    },
+    {
+      "id": "req-017",
+      "title": "Export Completion Within 30 Seconds",
+      "description": "Plan export to PDF or DOCX must complete document generation and trigger a file download within 30 seconds of the user initiating the export action, for a plan of any supported size and section combination. The UI must not block or become unresponsive during export processing; a non-blocking progress indicator must be shown if processing exceeds 5 seconds. Export failures must surface a clear error message with a retry option rather than silently timing out.",
+      "priority": "high",
+      "category": "performance",
+      "sourceUseCases": [
+        "uc-002"
+      ]
+    },
+    {
+      "id": "req-018",
+      "title": "User Authentication and Plan Data Security",
+      "description": "All generated plans, customizations, and user data must be stored securely and accessible only to the authenticated user who created them. The system must implement authenticated sessions using email/password and/or OAuth (e.g., Google), and must enforce server-side authorization checks so no user can read, edit, or delete another user's plans. All data at rest must be encrypted, and all client-server communication must occur exclusively over HTTPS/TLS to protect sensitive client-related planning data.",
+      "priority": "high",
+      "category": "security",
+      "sourceUseCases": [
+        "uc-006"
+      ]
+    },
+    {
+      "id": "req-001",
+      "title": "ERP Platform & Project Scope Selection",
+      "description": "The system must provide a structured intake form where users select ERP platform (SAP, Oracle, Microsoft Dynamics 365, NetSuite, Workday, and at least one additional platform), industry vertical (minimum 10 verticals including Manufacturing, Finance, Healthcare, Retail, and Professional Services), project type (Greenfield, Migration, Upgrade, Rollout), and team/scope size before generation begins. All selections must be validated as required fields, and the chosen parameters must directly drive the AI's content generation logic. The UI must clearly communicate available options and guide the user through selection in a logical, step-by-step flow.",
+      "priority": "high",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-001"
+      ]
+    },
+    {
+      "id": "req-002",
+      "title": "AI-Powered Contextual Plan Generation Engine",
+      "description": "The system must integrate with an AI model via API (e.g., Anthropic Claude) to dynamically generate ERP implementation plans that are contextually tailored to the user's selected platform, industry, and project type — not generic templates. The generation pipeline must handle prompt construction, API requests, response parsing, and structured data extraction to populate all plan deliverable sections. The system must handle AI API errors, timeouts, and partial responses gracefully, with automatic retry logic and user-facing error messaging when generation fails.",
+      "priority": "high",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-001"
+      ]
+    },
+    {
+      "id": "req-003",
+      "title": "Complete 7-Deliverable Plan Output",
+      "description": "Every generated plan must include all seven required deliverables: (1) phased project roadmap with milestones and timeline, (2) budget breakdown with categorized line items, (3) risk register with scored entries, (4) RACI matrix for key project roles, (5) fit-gap analysis organized by functional module, (6) testing strategy covering unit, integration, and UAT phases, and (7) a change management plan. Each project phase must include estimated duration, key deliverables, and responsible roles. No deliverable may be omitted or left empty regardless of the scope inputs provided.",
+      "priority": "high",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-001"
+      ]
+    },
+    {
+      "id": "req-004",
+      "title": "Plan Export to PDF and DOCX",
+      "description": "Users must be able to export a generated plan in at minimum two formats: PDF for client-ready presentation, and DOCX or XLSX for editable proposal packages. The exported document must preserve all structured content — including tables, phase timelines, risk register, RACI matrix, and fit-gap analysis — with professional, readable formatting. The exported file must be clearly labelled with the ERP platform, industry vertical, project type, and export date to support client proposal workflows.",
+      "priority": "high",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-002"
+      ]
+    },
+    {
+      "id": "req-005",
+      "title": "Selective Section Export",
+      "description": "Users must be able to select which plan sections to include in an export before initiating the download, rather than always exporting the full plan. The section selection UI must allow toggling individual deliverables (e.g., export only Budget + RACI Matrix, or only Risk Register + Change Management Plan) with at least checkbox-style controls. This supports the consultant workflow of assembling targeted proposal packages for specific client conversations without manual post-export editing.",
+      "priority": "medium",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-002"
+      ]
+    },
+    {
+      "id": "req-006",
+      "title": "Inline Plan Editing & Customization",
+      "description": "All text and numeric fields within the generated plan must be directly editable inline within the browser interface, including phase names, descriptions, timeline estimates, task lists, milestone labels, and narrative content blocks. Edits must be reflected immediately in the displayed plan without requiring a page reload or full plan regeneration. The editing experience must be WYSIWYG-style, so the user sees changes in context and can judge their impact on the overall document immediately.",
+      "priority": "high",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-003"
+      ]
+    },
+    {
+      "id": "req-007",
+      "title": "Budget Line Item Management with Auto-Recalculation",
+      "description": "Users must be able to add, edit, and delete individual budget line items within the generated budget section. When any line item value is modified, added, or removed, section subtotals and the overall project budget total must automatically recalculate and update in real time without requiring manual user action. The budget must be organized by phase or cost category (e.g., Software Licenses, Implementation Services, Infrastructure, Training, Change Management) matching the generated plan structure.",
+      "priority": "medium",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-003"
+      ]
+    },
+    {
+      "id": "req-008",
+      "title": "RACI Matrix Role Management",
+      "description": "The RACI matrix must support renaming existing roles, adding new custom roles, and reassigning responsibility designations (Responsible, Accountable, Consulted, Informed) per activity row without triggering a full plan regeneration. When a role is renamed, the change must propagate consistently across all activity rows where that role appears. The modified matrix must remain fully exportable and must correctly reflect all user edits in exported documents.",
+      "priority": "medium",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-003"
+      ]
+    },
+    {
+      "id": "req-009",
+      "title": "Auto-Save and Cross-Session Persistence",
+      "description": "All user customizations to a generated plan must be auto-saved server-side continuously or at a maximum interval of 30 seconds without requiring explicit user action such as a Save button. Saved state must persist across browser sessions and devices, meaning a user who closes the browser and returns later finds all edits intact. Plan state must be stored in the user's authenticated account — not solely in browser local storage — to support multi-device access and protect against data loss.",
+      "priority": "high",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-003",
+        "uc-006"
+      ]
+    },
+    {
+      "id": "req-010",
+      "title": "Reset Section to AI-Generated Default",
+      "description": "Users must be able to reset any individual plan section back to the original AI-generated content with a single action, preceded by a confirmation prompt to prevent accidental data loss. The reset must apply per section (e.g., reset only the Risk Register) without affecting customizations made to other sections of the plan. The system must retain the original AI-generated content for each section for the full lifetime of the plan, even after extensive user edits.",
+      "priority": "low",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-003"
+      ]
+    },
+    {
+      "id": "req-011",
+      "title": "Module-Based Fit-Gap Analysis with Filtering",
+      "description": "The fit-gap analysis must be organized by functional module relevant to the selected ERP platform and industry (e.g., Finance, Procurement, Human Resources, Supply Chain, Manufacturing). Each requirement row must display a fit status (Fit / Partial Fit / Gap) and, for Gap and Partial Fit items, a recommended resolution type (Standard Configuration, Custom Development, or Third-Party Add-on). Users must be able to filter the table by module, fit status, and resolution type, and must be able to add custom requirement rows not covered by the AI-generated analysis.",
+      "priority": "medium",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-004"
+      ]
+    },
+    {
+      "id": "req-012",
+      "title": "Fit-Gap Summary Statistics Display",
+      "description": "The fit-gap analysis section must display aggregate summary statistics — showing the count and percentage of requirements in each status category (Fit, Partial Fit, Gap) — prominently at the top of the section. These statistics must recalculate in real time whenever the user modifies status fields or adds/removes requirement rows. This gives consultants an at-a-glance scoping signal for implementation complexity that can be quickly communicated to clients in discovery workshops.",
+      "priority": "medium",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-004"
+      ]
+    },
+    {
+      "id": "req-013",
+      "title": "Risk Register with Scoring and Owner Assignment",
+      "description": "The AI-generated risk register must contain at least 15 pre-populated risks relevant to the selected ERP platform, industry, and project type, spanning technical, organizational, data migration, and vendor risk categories. Each risk entry must include: description, category, likelihood score (1–5), impact score (1–5), auto-calculated risk score (likelihood × impact), mitigation strategy, and an assignable owner field. Users must be able to update scores — triggering automatic risk score recalculation — add new risks, delete risks, and sort or filter the register by category, score, or status.",
+      "priority": "medium",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-005"
+      ]
+    },
+    {
+      "id": "req-014",
+      "title": "Risk Heat Map Visualization",
+      "description": "The system must generate a visual risk heat map from the scored risk register, plotting each risk on a 5×5 likelihood vs. impact grid with color-coded severity zones (green for low, amber for medium, red for high risk). The heat map must update dynamically whenever risk scores are modified in the register. The visualization must be included in PDF and DOCX exports and must remain interpretable in greyscale printing to support formal client report delivery.",
+      "priority": "medium",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-005"
+      ]
+    },
+    {
+      "id": "req-015",
+      "title": "Project Dashboard for Plan Management",
+      "description": "Users must have access to a project dashboard that lists all their saved plans with key metadata: project name, ERP platform, industry vertical, project type, creation date, and last modified date. From the dashboard, users must be able to open, rename, duplicate, or delete any saved plan. Duplicating a plan must create a fully independent copy that can be customized for a new engagement without affecting the source plan, enabling consultants to build a reusable library of planning templates.",
+      "priority": "medium",
+      "category": "functional",
+      "sourceUseCases": [
+        "uc-006"
+      ]
+    },
+    {
+      "id": "req-016",
+      "title": "Plan Generation Performance Under 3 Minutes",
+      "description": "The complete 7-deliverable ERP implementation plan must be fully generated and displayed to the user within 3 minutes of form submission under normal load conditions, for all supported ERP platform, industry, and project type combinations. The system must display a real-time progress indicator during generation — ideally showing which deliverable is currently being generated — to maintain user confidence and reduce perceived wait time. The system must handle AI API latency gracefully and not present a blank or broken UI state while awaiting results.",
+      "priority": "high",
+      "category": "performance",
+      "sourceUseCases": [
+        "uc-001"
+      ]
+    },
+    {
+      "id": "req-017",
+      "title": "Export Completion Within 30 Seconds",
+      "description": "Plan export to PDF or DOCX must complete document generation and trigger a file download within 30 seconds of the user initiating the export action, for a plan of any supported size and section combination. The UI must not block or become unresponsive during export processing; a non-blocking progress indicator must be shown if processing exceeds 5 seconds. Export failures must surface a clear error message with a retry option rather than silently timing out.",
+      "priority": "high",
+      "category": "performance",
+      "sourceUseCases": [
+        "uc-002"
+      ]
+    },
+    {
+      "id": "req-018",
+      "title": "User Authentication and Plan Data Security",
+      "description": "All generated plans, customizations, and user data must be stored securely and accessible only to the authenticated user who created them. The system must implement authenticated sessions using email/password and/or OAuth (e.g., Google), and must enforce server-side authorization checks so no user can read, edit, or delete another user's plans. All data at rest must be encrypted, and all client-server communication must occur exclusively over HTTPS/TLS to protect sensitive client-related planning data.",
+      "priority": "high",
+      "category": "security",
+      "sourceUseCases": [
+        "uc-006"
+      ]
+    }
+  ],
+  "architectureNodes": [
+    {
+      "id": "arch-001",
+      "title": "Full Firebase Stack",
+      "description": "A fully serverless, Firebase-native architecture where React (Vite) serves as the SPA frontend, Firebase Cloud Functions handle all backend logic including AI API orchestration and document export generation, Firestore persists plan data with real-time sync, and Firebase Hosting delivers the app globally via CDN. Firebase Auth covers email/password and Google OAuth out of the box. The entire stack lives within a single GCP project, making deployment, monitoring, and access control unified. Firestore's real-time listeners power the 30-second auto-save requirement natively, and Firebase Security Rules enforce per-user data isolation server-side. Cloud Functions stream AI responses from the Anthropic API and handle PDF/DOCX generation via libraries like pdfmake and docx. This is the fastest path from zero to a fully deployed, secure, scalable POC.",
+      "techStack": {
+        "frontend": "React 18 (Vite) + TypeScript + TailwindCSS + Recharts (heat map)",
+        "backend": "Firebase Cloud Functions (Node.js 20) — AI orchestration, export generation, prompt pipeline",
+        "database": "Cloud Firestore (NoSQL) — real-time plan persistence, user accounts, plan metadata",
+        "hosting": "Firebase Hosting (CDN) + Firebase Auth + Firebase Storage (export file staging)"
+      },
+      "pros": [
+        "Zero infrastructure management — no servers, no DevOps, scales automatically to any POC load",
+        "Firebase Auth provides email/password + Google OAuth with per-user Firestore Security Rules in under an hour",
+        "Firestore real-time listeners make 30-second auto-save trivial with onSnapshot subscriptions",
+        "Single vendor, single billing account, unified Firebase Console for logs, auth, DB, and hosting",
+        "Firebase Hosting CDN delivers sub-100ms first load globally with zero config",
+        "Generous free tier (Spark plan) covers the entire POC phase at no cost",
+        "Cloud Functions cold starts are acceptable for AI calls (latency already dominated by Anthropic API response time)",
+        "Firestore offline persistence adds resilience for flaky connections during plan editing"
+      ],
+      "cons": [
+        "Firestore is NoSQL — complex relational queries (e.g., filtering fit-gap across multiple dimensions) require careful data modeling or client-side filtering",
+        "Cloud Functions have a 9-minute timeout ceiling; very long AI generation chains must be broken into smaller callable functions",
+        "Vendor lock-in to Google Cloud makes future migration to a self-hosted stack non-trivial",
+        "Firestore pricing is per read/write/delete — a poorly optimized real-time listener can generate unexpected costs at scale beyond POC",
+        "No built-in full-text search; plan search and filtering must be implemented client-side or via a third-party index"
+      ],
+      "complexity": "simple",
+      "recommendationScore": 9,
+      "priority": "medium"
+    },
+    {
+      "id": "arch-002",
+      "title": "Next.js + Supabase (Full-Stack SQL)",
+      "description": "A modern full-stack architecture using Next.js 14 (App Router) for both the frontend React UI and backend API routes, backed by Supabase for a managed PostgreSQL database, built-in Auth (email/password + OAuth), real-time subscriptions via Supabase Realtime, and file storage for exported documents. Deployed on Vercel, which natively supports Next.js with edge functions, ISR, and streaming responses — enabling real-time AI generation progress via Server-Sent Events directly from API routes. The Anthropic API is called from Next.js Route Handlers with streaming support. Supabase Row Level Security (RLS) enforces per-user data isolation at the database layer. PostgreSQL's relational model is ideal for the structured, multi-section plan schema including risk registers, RACI matrices, and fit-gap tables with filtering and aggregate statistics.",
+      "techStack": {
+        "frontend": "Next.js 14 (App Router) + TypeScript + TailwindCSS + shadcn/ui + Recharts",
+        "backend": "Next.js API Route Handlers + Server Actions — AI streaming, export generation (pdf-lib, docx)",
+        "database": "Supabase (PostgreSQL) — relational schema for plans, sections, risks, RACI, fit-gap rows; Supabase Realtime for auto-save",
+        "hosting": "Vercel (frontend + API) + Supabase Cloud (managed PostgreSQL + Auth + Storage)"
+      },
+      "pros": [
+        "PostgreSQL relational schema perfectly models the structured plan data (risks, RACI rows, fit-gap entries) with proper foreign keys, joins, and aggregate queries",
+        "Next.js streaming API routes enable real-time generation progress display — each deliverable streams to the UI as it completes, satisfying the 3-minute UX requirement elegantly",
+        "Supabase Auth + Row Level Security provides robust per-user data isolation enforced at the DB layer",
+        "Supabase Realtime subscriptions handle auto-save sync across devices natively",
+        "Vercel's edge network delivers excellent global performance with zero-config CI/CD from GitHub",
+        "Full-stack TypeScript across the entire codebase — shared types between API and UI reduce bugs",
+        "Supabase is open-source and self-hostable, reducing long-term vendor lock-in risk vs. Firebase",
+        "Next.js Server Components reduce client bundle size for the plan rendering layer"
+      ],
+      "cons": [
+        "Higher initial setup complexity than Firebase — requires schema design, migrations, and RLS policy authoring",
+        "Vercel serverless function execution limits (10s on Hobby, 60s on Pro) may require chunked AI calls or upgrading to Pro for long generation chains",
+        "Two separate vendor dashboards (Vercel + Supabase) to manage compared to Firebase's unified console",
+        "Supabase Realtime adds connection overhead compared to Firestore's optimized real-time sync",
+        "Next.js App Router has a steeper learning curve compared to a simple Vite SPA for teams less familiar with React Server Components"
+      ],
+      "complexity": "moderate",
+      "recommendationScore": 8,
+      "priority": "medium"
+    },
+    {
+      "id": "arch-003",
+      "title": "React SPA + Node.js API + PostgreSQL (Self-Hosted)",
+      "description": "A traditional decoupled architecture: a React (Vite) single-page application communicates with a standalone Node.js/Express REST API server that orchestrates all backend logic — AI plan generation via the Anthropic API with SSE streaming, PDF/DOCX export, and CRUD operations on plan data. PostgreSQL (hosted on Railway or Render) stores the relational plan schema. Authentication is handled via JWT tokens with Passport.js supporting email/password and Google OAuth strategies. The frontend and API are deployed as separate services on Railway or Render, both of which support auto-deploys from GitHub and provide managed PostgreSQL instances. This architecture gives maximum control and portability but requires the most infrastructure decision-making for a POC context.",
+      "techStack": {
+        "frontend": "React 18 (Vite) + TypeScript + TailwindCSS + Zustand (state) + Recharts + React Query",
+        "backend": "Node.js 20 + Express + Passport.js (JWT + Google OAuth) + Anthropic SDK + pdfmake + docx",
+        "database": "PostgreSQL (Railway or Render managed) — relational schema with plans, sections, risks, RACI, fit-gap tables",
+        "hosting": "Railway or Render (API + PostgreSQL) + Netlify or Cloudflare Pages (React SPA)"
+      },
+      "pros": [
+        "Maximum architectural control — no vendor-specific abstractions, standard HTTP REST API is portable to any cloud or on-prem environment",
+        "PostgreSQL provides the most powerful relational model for the structured plan data with full SQL query capabilities",
+        "No vendor lock-in — the entire stack can be migrated to any cloud provider or containerized with Docker",
+        "Express API can be extended with WebSockets (via socket.io) for real-time generation progress at any point",
+        "Familiar, battle-tested stack with the largest ecosystem of libraries and community support",
+        "Railway/Render offer very affordable pricing with predictable monthly costs based on resource consumption rather than per-operation billing"
+      ],
+      "cons": [
+        "Highest setup complexity for a POC — requires configuring auth middleware, CORS, rate limiting, error handling, and DB connection pooling from scratch",
+        "No built-in real-time sync — implementing 30-second auto-save requires a custom polling or WebSocket solution",
+        "Two separate deployment pipelines and services to manage (SPA + API) increases operational overhead",
+        "JWT session management and refresh token rotation must be carefully implemented to meet the security requirements",
+        "Cold start latency on Render's free tier (spins down after inactivity) degrades the first-load experience in a demo/POC context",
+        "Slowest time-to-working-demo of the three options — not optimized for POC velocity"
+      ],
+      "complexity": "complex",
+      "recommendationScore": 6,
+      "priority": "medium"
+    }
+  ],
+  "deploymentNodes": [],
   "sprintNodes": [],
   "issueNodes": [],
   "processFlow": {
     "currentPhase": "concept",
     "completedPhases": [],
-    "nodeCompletionStats": {
-      "concept": {
-        "total": 1,
-        "completed": 0,
-        "inProgress": 1,
-        "pending": 0
-      },
-      "useCase": {
-        "total": 0,
-        "completed": 0,
-        "inProgress": 0,
-        "pending": 0
-      },
-      "requirement": {
-        "total": 0,
-        "completed": 0,
-        "inProgress": 0,
-        "pending": 0
-      },
-      "architecture": {
-        "total": 0,
-        "completed": 0,
-        "inProgress": 0,
-        "pending": 0
-      },
-      "sprint": {
-        "total": 0,
-        "completed": 0,
-        "inProgress": 0,
-        "pending": 0
-      }
-    },
+    "nodeCompletionStats": {},
     "flowValid": true,
     "validationErrors": [],
-    "lastUserInteraction": "2026-06-11T09:35:17.074Z",
+    "lastUserInteraction": "2026-06-11T10:09:15.909Z",
     "userFeedbackPending": false
   },
-  "nodeHistory": [
+  "nodeHistory": [],
+  "mcpServers": {
+    "sourceControl": {
+      "enabled": true,
+      "provider": "github",
+      "config": {
+        "repository": "RaminAgentic/yuri"
+      }
+    },
+    "productDefinition": {
+      "enabled": false,
+      "provider": "jira",
+      "config": {}
+    },
+    "issues": {
+      "enabled": false,
+      "provider": "linear",
+      "config": {}
+    },
+    "documentation": {
+      "enabled": false,
+      "provider": "confluence",
+      "config": {}
+    },
+    "taskManagement": {
+      "enabled": false,
+      "provider": "trello",
+      "config": {}
+    }
+  },
+  "templateId": "software-dev-v1",
+  "stepStates": {
+    "project-definition": {
+      "status": "approved",
+      "runCount": 1,
+      "approvedAt": "2026-06-11T09:37:07.817Z",
+      "approvedBy": "ramin hedayatpour",
+      "completedAt": "2026-06-11T09:37:08.923Z"
+    },
+    "use-cases": {
+      "status": "approved",
+      "runCount": 0,
+      "approvedAt": "2026-06-11T09:40:21.804Z",
+      "approvedBy": "ramin hedayatpour"
+    },
+    "requirements": {
+      "status": "approved",
+      "runCount": 0,
+      "approvedAt": "2026-06-11T09:45:08.637Z",
+      "approvedBy": "ramin hedayatpour"
+    },
+    "architecture": {
+      "status": "approved",
+      "runCount": 0,
+      "approvedAt": "2026-06-11T09:49:54.669Z",
+      "approvedBy": "ramin hedayatpour"
+    },
+    "design": {
+      "status": "approved",
+      "runCount": 0,
+      "approvedAt": "2026-06-11T10:06:13.337Z",
+      "approvedBy": "ramin hedayatpour"
+    },
+    "development": {
+      "status": "available",
+      "runCount": 0
+    },
+    "testing": {
+      "status": "locked",
+      "runCount": 0
+    }
+  },
+  "persona": "software-developer",
+  "deploymentPort": 5000,
+  "stagePort": 5001,
+  "modelPreferences": {
+    "provider": "anthropic",
+    "coderModel": "opus-4-8",
+    "managerModel": "sonnet",
+    "generatorModel": "sonnet"
+  },
+  "intakePrompt": "Browser-based AI tool that generates complete ERP implementation project plans in under 3 minutes. Users select ERP platform, industry, project type, and scope to get a full project roadmap with phases, budget, risk register, RACI matrix, fit-gap analysis, testing strategy, and change management plan.",
+  "attachedSkills": [
     {
-      "id": "hist_1781170517084",
-      "timestamp": "2026-06-11T09:35:17.074Z",
-      "action": "created",
-      "nodeId": "proj_1781170517074_cqmv9cqjs",
-      "nodeType": "project",
-      "oldValue": null,
-      "newValue": "Browser-based AI tool that generates complete ERP implementation project plans in under 3 minutes. Users select ERP platform, industry, project type, and scope to get a full project roadmap with phases, budget, risk register, RACI matrix, fit-gap analysis, testing strategy, and change management plan.",
-      "cascadingChanges": [],
-      "userInitiated": true,
-      "userReasoning": "Project created by user"
+      "skillId": "catalog-frontend-design",
+      "enabled": true
+    },
+    {
+      "skillId": "catalog-webapp-testing",
+      "enabled": true
+    },
+    {
+      "skillId": "catalog-mcp-builder",
+      "enabled": true
     }
   ],
-  "createdAt": "2026-06-11T09:35:17.074Z",
-  "updatedAt": "2026-06-11T09:35:17.074Z",
-  "version": "1.0.0"
+  "projectType": "poc",
+  "targetUsers": [
+    "ERP Consultants",
+    "IT Project Managers",
+    "Business Analysts",
+    "System Integrators",
+    "Enterprise Transformation Teams"
+  ],
+  "businessGoals": [
+    "Reduce project planning time by 90%",
+    "Standardize ERP implementation methodology",
+    "Enable faster client proposal generation",
+    "Help consultants scale planning capacity",
+    "Lower barrier to ERP project initiation"
+  ],
+  "handoffDocs": "",
+  "currentWizardStep": 5,
+  "selectedArchitecture": "arch-001",
+  "designSystem": "modern",
+  "colorScheme": "ocean",
+  "componentLibrary": "tailwind",
+  "fontHeadings": "poppins",
+  "fontBody": "inter",
+  "fontMono": "jetbrains",
+  "customColors": [],
+  "selectedSketchId": "sketch-b",
+  "selectedSketchName": "Wizard → Scroll Document",
+  "upskillingGateState": {
+    "before-development": {
+      "appliedAt": 1781172386998,
+      "basedOnArtifactHashes": {
+        "concept": "1hck1tr",
+        "useCases": "1t6db4j",
+        "requirements": "1981lfb",
+        "architecture": "10a0sdr",
+        "design": "zdwwyq",
+        "extra": "3horh"
+      },
+      "appliedSkillIds": []
+    }
+  },
+  "upskillingPrefs": {
+    "detachedSkillIds": [],
+    "keepAttachedSkillIds": []
+  }
 }

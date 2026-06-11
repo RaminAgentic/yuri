@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GenPlan — Sketch A: Sidebar Workspace</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f5f5f0; font-family: 'Kalam', cursive; color: #444; padding: 24px; }
+  .note { font-family: 'Caveat', cursive; color: #777; }
+  .annot { font-family: 'Caveat', cursive; color: #c0392b; font-size: 19px; }
+  h1.title { font-family: 'Caveat', cursive; font-size: 34px; color: #333; margin-bottom: 4px; }
+  .sub { font-family:'Caveat',cursive; color:#888; font-size:20px; margin-bottom:18px; }
+  .frame { border: 2px dashed #999; background: #fafaf8; border-radius: 10px; max-width: 1080px; margin: 0 auto; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; padding:12px 18px; border-bottom:2px dashed #bbb; }
+  .logo { font-family:'Caveat',cursive; font-size:26px; color:#555; }
+  .pill { border:2px dashed #888; border-radius:20px; padding:4px 14px; font-size:14px; color:#666; }
+  .body { display:flex; min-height:520px; }
+  .sidebar { width:255px; border-right:2px dashed #bbb; padding:14px; }
+  .sb-head { font-family:'Caveat',cursive; font-size:21px; color:#666; margin:4px 0 8px; }
+  .planbox { border:2px dashed #aaa; border-radius:8px; padding:8px 10px; margin-bottom:12px; background:#fff; }
+  .planbox small { color:#999; }
+  .navitem { border:2px solid #ddd; border-radius:6px; padding:8px 10px; margin-bottom:7px; font-size:15px; color:#555; display:flex; justify-content:space-between; }
+  .navitem.active { border:2px solid #555; background:#eee; color:#333; font-weight:700; }
+  .num { color:#aaa; font-size:13px; }
+  .main { flex:1; padding:18px 22px; }
+  .secthead { display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px dashed #ccc; padding-bottom:10px; margin-bottom:14px; }
+  .secthead h2 { font-family:'Caveat',cursive; font-size:28px; color:#444; }
+  .btn { border:2px dashed #777; border-radius:6px; padding:6px 14px; color:#555; font-size:14px; background:#fff; }
+  .row { border:2px dashed #ccc; border-radius:6px; padding:10px; margin-bottom:9px; background:#fff; }
+  .barbox { display:flex; gap:8px; margin-bottom:9px; }
+  .ph { flex:1; border:2px dashed #bbb; border-radius:6px; padding:14px 6px; text-align:center; font-size:13px; color:#888; background:#fff; }
+  .editmark { display:inline-block; border-bottom:2px dashed #c0392b; }
+  .save { font-family:'Caveat',cursive; color:#27867a; font-size:17px; }
+  .grid5 { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; max-width:230px; }
+  .cell { aspect-ratio:1; border:1px solid #ccc; border-radius:3px; background:#fff; }
+  .callout { position:relative; }
+  .arrow { font-family:'Caveat',cursive; color:#c0392b; font-size:18px; }
+</style>
+</head>
+<body>
+  <h1 class="title">Sketch A — "Sidebar Workspace"</h1>
+  <p class="sub">A persistent left rail of the 7 deliverables · click one, edit it in the main pane · auto-saves every 30s</p>
+
+  <div class="frame">
+    <div class="topbar">
+      <span class="logo">⚓ GenPlan</span>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <span class="save">✓ auto-saved 12s ago</span>
+        <span class="pill">SAP · Manufacturing · Migration</span>
+        <span class="pill">⬇ Export</span>
+        <span class="pill">◐ ramin</span>
+      </div>
+    </div>
+
+    <div class="body">
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+        <div class="sb-head">My Plans ▾</div>
+        <div class="planbox">
+          <b>Acme ERP Rollout</b><br>
+          <small>SAP · edited today</small>
+        </div>
+        <span class="note">↑ dashboard list: open / rename / duplicate / delete</span>
+
+        <div class="sb-head" style="margin-top:16px;">Deliverables</div>
+        <div class="navitem active">Phases & Roadmap <span class="num">1</span></div>
+        <div class="navitem">Budget <span class="num">2</span></div>
+        <div class="navitem">Risk Register <span class="num">3</span></div>
+        <div class="navitem">RACI Matrix <span class="num">4</span></div>
+        <div class="navitem">Fit-Gap Analysis <span class="num">5</span></div>
+        <div class="navitem">Testing Strategy <span class="num">6</span></div>
+        <div class="navitem">Change Mgmt <span class="num">7</span></div>
+        <span class="note">↑ all 7 always one click away</span>
+      </div>
+
+      <!-- MAIN -->
+      <div class="main">
+        <div class="secthead">
+          <div>
+            <h2><span class="editmark">Phased Roadmap</span></h2>
+            <span class="annot">← every field inline-editable (click to type)</span>
+          </div>
+          <div style="text-align:right;">
+            <span class="btn">↺ Reset section</span>
+          </div>
+        </div>
+
+        <div class="barbox">
+          <div class="ph">Prepare<br><small>4 wks</small></div>
+          <div class="ph">Explore<br><small>6 wks</small></div>
+          <div class="ph">Realize<br><small>12 wks</small></div>
+          <div class="ph">Deploy<br><small>5 wks</small></div>
+          <div class="ph">Run<br><small>3 wks</small></div>
+        </div>
+        <span class="note">↑ timeline bars — drag handles to adjust durations</span>
+
+        <div class="row">Phase deliverables · responsible roles · milestones <span class="arrow">←edit</span></div>
+        <div class="row">Phase deliverables · responsible roles · milestones</div>
+
+        <div style="margin-top:18px; display:flex; gap:24px; align-items:flex-start;">
+          <div class="callout">
+            <span class="note">risk heat map (section 3):</span>
+            <div class="grid5" style="margin-top:6px;">
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+              <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+            </div>
+            <span class="annot">5×5 likelihood × impact, color zones</span>
+          </div>
+          <div>
+            <span class="note">why this layout?</span><br>
+            <span class="annot">consultants live in ONE plan for a long time<br>— deep editing &gt; jumping around.<br>Sidebar keeps all 7 sections anchored.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

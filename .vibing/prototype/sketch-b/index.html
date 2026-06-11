@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GenPlan — Sketch B: Wizard → Scroll Document</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f5f5f0; font-family: 'Kalam', cursive; color: #444; padding: 24px; }
+  h1.title { font-family:'Caveat',cursive; font-size:34px; color:#333; margin-bottom:4px; }
+  .sub { font-family:'Caveat',cursive; color:#888; font-size:20px; margin-bottom:18px; }
+  .note { font-family:'Caveat',cursive; color:#777; font-size:17px; }
+  .annot { font-family:'Caveat',cursive; color:#c0392b; font-size:18px; }
+  .stage { display:flex; gap:18px; flex-wrap:wrap; justify-content:center; max-width:1120px; margin:0 auto; }
+  .frame { border:2px dashed #999; background:#fafaf8; border-radius:10px; width:340px; }
+  .topnav { display:flex; justify-content:space-between; align-items:center; padding:10px 14px; border-bottom:2px dashed #bbb; }
+  .logo { font-family:'Caveat',cursive; font-size:22px; color:#555; }
+  .tabs { display:flex; gap:8px; font-size:13px; color:#888; }
+  .tab { border-bottom:2px dashed transparent; padding-bottom:2px; }
+  .tab.on { border-bottom:2px dashed #555; color:#333; font-weight:700; }
+  .pad { padding:16px; }
+  .screen-label { font-family:'Caveat',cursive; font-size:23px; color:#c0392b; text-align:center; margin:4px 0 10px; }
+  .steps { display:flex; justify-content:space-between; margin-bottom:14px; }
+  .dot { width:26px; height:26px; border:2px dashed #999; border-radius:50%; text-align:center; line-height:24px; font-size:13px; color:#888; }
+  .dot.on { border:2px solid #555; background:#eee; color:#333; }
+  .field { border:2px dashed #bbb; border-radius:6px; padding:10px; margin-bottom:9px; background:#fff; font-size:14px; color:#666; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:5px; }
+  .chip { border:2px solid #ddd; border-radius:14px; padding:3px 9px; font-size:12px; color:#777; }
+  .chip.sel { border:2px solid #555; background:#eee; color:#333; }
+  .cta { border:2px dashed #777; border-radius:6px; padding:9px; text-align:center; color:#555; margin-top:6px; }
+  .progress { border:2px dashed #bbb; border-radius:6px; padding:8px 10px; margin-bottom:7px; font-size:13px; color:#777; background:#fff; display:flex; justify-content:space-between; }
+  .progress.done { color:#27867a; }
+  .progress.now { border:2px solid #555; color:#333; }
+  .bar { height:10px; border:2px dashed #999; border-radius:6px; margin:10px 0; position:relative; }
+  .bar > i { position:absolute; left:0; top:0; bottom:0; width:62%; background:#ccc; border-radius:4px; }
+  .doc { display:flex; }
+  .jump { width:96px; border-right:2px dashed #ccc; padding:8px; font-size:11px; color:#888; }
+  .jump div { margin-bottom:6px; }
+  .jump .on { color:#333; font-weight:700; border-left:2px solid #555; padding-left:4px; }
+  .docbody { flex:1; padding:10px; }
+  .block { border:2px dashed #ccc; border-radius:6px; padding:8px; margin-bottom:8px; background:#fff; font-size:12px; color:#777; }
+  .h { font-family:'Caveat',cursive; font-size:17px; color:#555; }
+  table.mini { width:100%; border-collapse:collapse; margin-top:4px; }
+  table.mini td { border:1px dashed #ccc; padding:3px; font-size:10px; color:#999; text-align:center; }
+</style>
+</head>
+<body>
+  <h1 class="title">Sketch B — "Wizard → Scroll Document"</h1>
+  <p class="sub">Three screens, one flow: pick inputs → watch it generate → read the whole plan as a single client-style document</p>
+
+  <div class="stage">
+
+    <!-- SCREEN 1: INTAKE WIZARD -->
+    <div class="frame">
+      <div class="topnav"><span class="logo">⚓ GenPlan</span><div class="tabs"><span class="tab on">New Plan</span><span class="tab">My Plans</span></div></div>
+      <div class="pad">
+        <div class="screen-label">① Intake Wizard</div>
+        <div class="steps">
+          <div class="dot on">1</div><div class="dot on">2</div><div class="dot">3</div><div class="dot">4</div>
+        </div>
+        <span class="note">step-by-step, validated required fields</span>
+        <div class="field">ERP Platform ▾ <b>SAP S/4HANA</b>
+          <div class="chips"><span class="chip sel">SAP</span><span class="chip">Oracle</span><span class="chip">Dynamics</span><span class="chip">NetSuite</span><span class="chip">Workday</span></div>
+        </div>
+        <div class="field">Industry ▾ <b>Manufacturing</b>
+          <div class="chips"><span class="chip">Finance</span><span class="chip sel">Mfg</span><span class="chip">Healthcare</span><span class="chip">Retail</span></div>
+        </div>
+        <div class="field">Project Type
+          <div class="chips"><span class="chip">Greenfield</span><span class="chip sel">Migration</span><span class="chip">Upgrade</span><span class="chip">Rollout</span></div>
+        </div>
+        <div class="field">Team / Scope size — <span class="note">slider</span></div>
+        <div class="cta">Generate Plan →</div>
+        <span class="annot">↑ drives the AI content (not a template)</span>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: GENERATION PROGRESS -->
+    <div class="frame">
+      <div class="topnav"><span class="logo">⚓ GenPlan</span><div class="tabs"><span class="tab on">Generating…</span></div></div>
+      <div class="pad">
+        <div class="screen-label">② Generating (&lt; 3 min)</div>
+        <div class="bar"><i></i></div>
+        <span class="note">live progress — shows which deliverable is building</span>
+        <div class="progress done">Phases & Roadmap <span>✓</span></div>
+        <div class="progress done">Budget breakdown <span>✓</span></div>
+        <div class="progress now">Risk Register <span>● building…</span></div>
+        <div class="progress">RACI Matrix <span>…</span></div>
+        <div class="progress">Fit-Gap Analysis <span>…</span></div>
+        <div class="progress">Testing Strategy <span>…</span></div>
+        <div class="progress">Change Mgmt Plan <span>…</span></div>
+        <span class="annot">↑ keeps user confident, no blank screen<br>(streamed from Anthropic API)</span>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: SCROLL DOCUMENT -->
+    <div class="frame">
+      <div class="topnav"><span class="logo">⚓ GenPlan</span><div class="tabs"><span class="tab">Edit</span><span class="tab on">⬇ Export</span></div></div>
+      <div class="pad" style="padding-bottom:6px;">
+        <div class="screen-label">③ Full Plan Document</div>
+      </div>
+      <div class="doc">
+        <div class="jump">
+          <div class="on">Roadmap</div><div>Budget</div><div>Risks</div><div>RACI</div><div>Fit-Gap</div><div>Testing</div><div>Change</div>
+          <span class="note">↑ sticky jump-links</span>
+        </div>
+        <div class="docbody">
+          <div class="block"><span class="h">Roadmap</span><br>5 phases · timeline bars</div>
+          <div class="block"><span class="h">Budget</span> — line items, auto-total
+            <table class="mini"><tr><td>Licenses</td><td>$$</td></tr><tr><td>Services</td><td>$$</td></tr><tr><td>Total</td><td>=Σ</td></tr></table>
+          </div>
+          <div class="block"><span class="h">Risk Register + heat map</span><br>15+ scored rows</div>
+          <div class="block"><span class="h">RACI</span>
+            <table class="mini"><tr><td></td><td>PM</td><td>Dev</td></tr><tr><td>Act1</td><td>A</td><td>R</td></tr></table>
+          </div>
+          <div class="block"><span class="h">Fit-Gap</span> · % Fit / Gap stats</div>
+          <span class="annot">reads top-to-bottom like the<br>proposal he'll hand the client</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

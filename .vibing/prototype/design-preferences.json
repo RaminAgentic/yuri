@@ -1,0 +1,16 @@
+{
+  "designSystem": "modern",
+  "colorScheme": {
+    "primary": "#0369a1",
+    "secondary": "#0891b2",
+    "background": "#f8fafc",
+    "surface": "#ffffff",
+    "text": "#0f172a",
+    "accent": "#06b6d4"
+  },
+  "fontHeadings": "Inter",
+  "fontBody": "Inter",
+  "fontMono": "JetBrains Mono",
+  "componentLibrary": "mui",
+  "rationale": "GenPlan is a professional tool for ERP consultants and IT project managers who present output to enterprise clients. The 'modern' design system with the 'ocean' palette (deep ocean blue primary, teal secondary, cyan accent) projects calm, trustworthy, enterprise-grade credibility — appropriate for a serious planning instrument whose output ends up in client proposals. Ocean blues read well in dense data UIs (risk heat maps, RACI matrices, fit-gap tables) without fatiguing the eye and remain legible in greyscale PDF exports. Inter is used for both headings and body: it is highly legible at small sizes, has excellent number rendering for budget tables and 1–5 risk scores, and pairs naturally with MUI's Material aesthetic. JetBrains Mono handles tabular/monospace contexts (IDs, scores, currency alignment). MUI is the chosen component library, giving consistent data tables, dialogs, chips, and form controls that match the React (Vite) frontend in the approved Firebase architecture."
+}

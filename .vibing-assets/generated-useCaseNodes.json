@@ -1,0 +1,90 @@
+[
+  {
+    "id": "uc-001",
+    "title": "Generate Complete ERP Implementation Plan",
+    "description": "An ERP consultant or IT project manager selects the ERP platform (e.g., SAP, Oracle, Microsoft Dynamics), industry vertical, project type (greenfield, migration, upgrade), and scope parameters to trigger AI-powered plan generation. Within 3 minutes, the system produces a full project roadmap including phases, milestones, timeline, and resource estimates. This is the core workflow of GenPlan and the primary value-delivery mechanism for all target users.",
+    "priority": "high",
+    "actorType": "user",
+    "acceptanceCriteria": [
+      "User can select from at least 5 major ERP platforms (SAP, Oracle, Microsoft Dynamics, NetSuite, Workday)",
+      "User can specify industry vertical, project type, and team/scope size before generation",
+      "Plan is generated and fully displayed within 3 minutes of submission",
+      "Generated plan includes all 7 required deliverables: phases, budget, risk register, RACI matrix, fit-gap analysis, testing strategy, and change management plan",
+      "Each project phase includes estimated duration, key deliverables, and responsible roles"
+    ]
+  },
+  {
+    "id": "uc-002",
+    "title": "Export Plan for Client Proposal",
+    "description": "After generating an ERP implementation plan, an ERP consultant or system integrator needs to present it to a prospective client in a polished, professional format. The user exports the plan as a PDF or editable document (Word/PowerPoint) that can be branded and sent directly as part of a client proposal package. This use case directly addresses the business goal of enabling faster client proposal generation and helping consultants scale their planning capacity.",
+    "priority": "high",
+    "actorType": "user",
+    "acceptanceCriteria": [
+      "User can export the full plan or select individual sections (e.g., only budget + RACI) for export",
+      "Export formats include at minimum PDF and a structured document format (DOCX or XLSX)",
+      "Exported document preserves all structured content including tables, phases, and risk register",
+      "Export completes within 30 seconds of the user initiating the action",
+      "Exported file is clearly labelled with the project scope parameters used during generation"
+    ]
+  },
+  {
+    "id": "uc-003",
+    "title": "Customize and Refine Generated Plan",
+    "description": "Once the AI generates an initial project plan, a business analyst or project manager needs to tailor it to their client's specific constraints and organizational context. The user can edit phase names, adjust timeline estimates, modify budget line items, reassign RACI roles, and add custom risk entries inline within the browser interface. This ensures GenPlan serves as a living planning tool rather than a static output, standardizing methodology while allowing for necessary customization.",
+    "priority": "high",
+    "actorType": "user",
+    "acceptanceCriteria": [
+      "User can inline-edit any text field within the generated plan (phase names, descriptions, durations)",
+      "Budget line items can be adjusted with automatic recalculation of totals",
+      "RACI matrix roles can be renamed and reassigned without regenerating the entire plan",
+      "Risk register entries can be added, removed, or modified with updated likelihood/impact scores",
+      "All customizations are auto-saved and persist across browser sessions",
+      "User can reset any section back to the AI-generated default with a single action"
+    ]
+  },
+  {
+    "id": "uc-004",
+    "title": "Review Fit-Gap Analysis by Module",
+    "description": "A system integrator or business analyst needs to understand which standard ERP capabilities map to the client's requirements out-of-the-box versus which gaps require configuration or custom development. GenPlan presents the AI-generated fit-gap analysis organized by functional module (Finance, HR, Supply Chain, etc.), with each requirement marked as fit, partial fit, or gap with recommended resolution approach. This accelerates scoping workshops and reduces the risk of underestimating implementation complexity.",
+    "priority": "medium",
+    "actorType": "user",
+    "acceptanceCriteria": [
+      "Fit-gap analysis is organized by functional module relevant to the selected ERP platform and industry",
+      "Each requirement row shows a fit status: Fit, Partial Fit, or Gap",
+      "Gap items include a recommended resolution type: Standard Configuration, Custom Development, or Third-Party Add-on",
+      "User can filter the analysis by module, fit status, or resolution type",
+      "User can add custom requirement rows to the fit-gap table not covered by the AI generation",
+      "Summary statistics (e.g., 72% fit, 18% partial, 10% gap) are displayed at the top of the section"
+    ]
+  },
+  {
+    "id": "uc-005",
+    "title": "Review and Assign Risk Register",
+    "description": "An ERP project manager or enterprise transformation team lead reviews the AI-generated risk register to ensure all major implementation risks are identified, properly scored, and assigned to accountable owners. The risk register includes risks across technical, organizational, data migration, and vendor dimensions with pre-populated likelihood, impact, and mitigation strategies. This use case supports the business goal of standardizing ERP implementation methodology and reducing costly surprises during delivery.",
+    "priority": "medium",
+    "actorType": "user",
+    "acceptanceCriteria": [
+      "Risk register contains at least 15 pre-populated risks relevant to the selected ERP platform, industry, and project type",
+      "Each risk entry includes: risk description, category, likelihood (1-5), impact (1-5), risk score, mitigation strategy, and owner field",
+      "User can update likelihood and impact scores, triggering automatic risk score recalculation",
+      "User can assign named risk owners from a free-text field",
+      "Risks are sortable and filterable by category, score, and status",
+      "A risk heat map visualization is generated from the scored register"
+    ]
+  },
+  {
+    "id": "uc-006",
+    "title": "Save and Retrieve Previous Project Plans",
+    "description": "An ERP consultant managing multiple client engagements simultaneously needs to save generated plans under named projects and retrieve them in a later session. GenPlan stores all generated and customized plans linked to the user's account, allowing retrieval, continuation of editing, or duplication of a plan as a starting template for a similar engagement. This enables consultants to build a library of reusable planning templates and supports the goal of scaling planning capacity across their client portfolio.",
+    "priority": "medium",
+    "actorType": "user",
+    "acceptanceCriteria": [
+      "Generated plans are automatically saved to the user's account upon completion of generation",
+      "User can name or rename a saved plan from a project dashboard",
+      "User can retrieve any previously saved plan and resume editing from the last saved state",
+      "User can duplicate an existing plan as a starting point for a new engagement",
+      "Project dashboard displays key metadata for each plan: ERP platform, industry, creation date, last modified date",
+      "User can delete plans they no longer need from the dashboard"
+    ]
+  }
+]
