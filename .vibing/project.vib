@@ -1,0 +1,76 @@
+{
+  "id": "proj_1781170517074_cqmv9cqjs",
+  "name": "GenPlan",
+  "concept": "Browser-based AI tool that generates complete ERP implementation project plans in under 3 minutes. Users select ERP platform, industry, project type, and scope to get a full project roadmap with phases, budget, risk register, RACI matrix, fit-gap analysis, testing strategy, and change management plan.",
+  "path": "/Users/raminhedayatpour/Documents/VibeProjects/ramin-hedayatpour-BFP27fWc/genplan-esa6",
+  "projectPath": "/Users/raminhedayatpour/Documents/VibeProjects/ramin-hedayatpour-BFP27fWc/genplan-esa6",
+  "status": "concept",
+  "deploymentPort": 5000,
+  "stagePort": 5001,
+  "targetUsers": [],
+  "businessGoals": [],
+  "projectType": "prototype",
+  "currentWizardStep": 0,
+  "useCaseNodes": [],
+  "requirementNodes": [],
+  "architectureNodes": [],
+  "sprintNodes": [],
+  "issueNodes": [],
+  "processFlow": {
+    "currentPhase": "concept",
+    "completedPhases": [],
+    "nodeCompletionStats": {
+      "concept": {
+        "total": 1,
+        "completed": 0,
+        "inProgress": 1,
+        "pending": 0
+      },
+      "useCase": {
+        "total": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "requirement": {
+        "total": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "architecture": {
+        "total": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "sprint": {
+        "total": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      }
+    },
+    "flowValid": true,
+    "validationErrors": [],
+    "lastUserInteraction": "2026-06-11T09:35:17.074Z",
+    "userFeedbackPending": false
+  },
+  "nodeHistory": [
+    {
+      "id": "hist_1781170517084",
+      "timestamp": "2026-06-11T09:35:17.074Z",
+      "action": "created",
+      "nodeId": "proj_1781170517074_cqmv9cqjs",
+      "nodeType": "project",
+      "oldValue": null,
+      "newValue": "Browser-based AI tool that generates complete ERP implementation project plans in under 3 minutes. Users select ERP platform, industry, project type, and scope to get a full project roadmap with phases, budget, risk register, RACI matrix, fit-gap analysis, testing strategy, and change management plan.",
+      "cascadingChanges": [],
+      "userInitiated": true,
+      "userReasoning": "Project created by user"
+    }
+  ],
+  "createdAt": "2026-06-11T09:35:17.074Z",
+  "updatedAt": "2026-06-11T09:35:17.074Z",
+  "version": "1.0.0"
+}
